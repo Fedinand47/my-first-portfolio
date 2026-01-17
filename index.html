@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferdinand’s Page ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;height:240vh;background:#000;overflow-x:hidden;color:white}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://i.postimg.cc/RF0r7nxH/Whats-App-Image-2026-01-04-at-14-14-11.jpg") no-repeat center center fixed;
+  background-size:cover;
+  opacity:0;
+  animation:fadeBg 3s ease forwards;
+  z-index:-3;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,rgba(255,255,255,.15),rgba(0,0,0,.85));
+  z-index:-2;
+}
+
+@keyframes fadeBg{to{opacity:1}}
+
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+#intro{
+  font-size:clamp(3rem,10vw,6rem);
+  font-weight:900;
+  opacity:0;
+  animation:fadeIn 2s ease forwards,shake 0.12s infinite alternate;
+  margin-top:20px;
+  display:inline-block;
+  white-space:nowrap;
+  transform-style: preserve-3d;
+}
+
+.letter{
+  display:inline-block;
+  transform-origin:bottom center;
+  transform-style: preserve-3d;
+}
+
+@keyframes shake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(1px,-1px)}
+  50%{transform:translate(-1px,1px)}
+  75%{transform:translate(1px,1px)}
+  100%{transform:translate(-1px,-1px)}
+}
+
+@keyframes flip{
+  0%{transform:rotateX(0deg) translateY(0)}
+  50%{transform:rotateX(180deg) translateY(40px)}
+  100%{transform:rotateX(0deg) translateY(0)}
+}
+
+#bio{
+  margin-top:20px;
+  max-width:90vw;
+  font-size:clamp(2rem,6vw,4rem);
+  opacity:1;
+  animation:rainbowBlink 3s linear infinite;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rainbowBlink{0%{color:#ff004c}16%{color:#ff9900}33%{color:#ffee00}50%{color:#00ff99}66%{color:#00ccff}83%{color:#9b5cff}100%{color:#ff004c}}
+
+.socials{
+  margin-top:50px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+  position:relative;
+  width:100%;
+  height:120px;
+}
+
+.socials a{
+  position:absolute;
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+  text-decoration:none;
+  overflow:hidden;
+  animation:pulse 1.8s infinite alternate;
+  border-radius:50%;
+}
+
+.socials a::after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-60%;
+  width:40%;
+  height:200%;
+  background:linear-gradient(120deg,transparent,rgba(173,216,230,.85),transparent);
+  transform:rotate(25deg);
+  animation:shine 2.5s infinite;
+}
+
+@keyframes pulse{from{opacity:.5;text-shadow:0 0 6px}to{opacity:1;text-shadow:0 0 22px}}
+@keyframes shine{0%{left:-60%}100%{left:140%}}
+
+.email{margin-top:30px;font-size:1.3rem;opacity:.85}
+footer{margin-top:140px;text-align:center;opacity:.8}
+
+canvas{position:fixed;inset:0;pointer-events:none}
+#stars{z-index:1}
+#effects{z-index:2}
+
+#moon{
+  position:fixed;
+  top:80px;
+  right:120px;
+  width:140px;
+  opacity:.9;
+  animation:moonDrift 60s linear infinite alternate;
+  z-index:0;
+}
+@keyframes moonDrift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+
+/* Firefly */
+.firefly {
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:yellow;
+  border-radius:50%;
+  box-shadow:0 0 10px 2px yellow;
+  pointer-events:none;
+  z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<img id="moon" src="https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg">
+
+<header>
+<div id="intro"></div>
+<div class="bio" id="bio">I’m a passionate developer who loves tech work and creativity.</div>
+
+<div class="socials">
+  <a href="https://instagram.com/yourusername" target="_blank" style="color:white;background:purple"><i class="fab fa-instagram"></i></a>
+  <a href="https://facebook.com/yourusername" target="_blank" style="color:white;background:#1877f2"><i class="fab fa-facebook"></i></a>
+  <a href="https://wa.me/1234567890" target="_blank" style="color:white;background:#25d366"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://twitter.com/yourusername" target="_blank" style="color:black;background:white"><i class="fab fa-x-twitter"></i></a>
+</div>
+
+<div class="email">📧 ferdinand@gmail.com</div>
+
+</header>
+
+<footer>Made with ❤️ for a brighter future</footer>
+
+<canvas id="stars"></canvas>
+<canvas id="effects"></canvas>
+
+<script>
+// Stars and fireworks
+const starCanvas=document.getElementById("stars");
+const starCtx=starCanvas.getContext("2d");
+const fxCanvas=document.getElementById("effects");
+const fxCtx=fxCanvas.getContext("2d");
+function resize(){starCanvas.width=fxCanvas.width=innerWidth;starCanvas.height=fxCanvas.height=innerHeight}
+resize();addEventListener("resize",resize)
+let stars=[],fireworks=[];
+for(let i=0;i<130;i++){stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5,a:Math.random()})}
+function launchFirework(){fireworks.push({x:Math.random()*innerWidth,y:innerHeight,tx:Math.random()*innerWidth,ty:(Math.random()*innerHeight*.5),p:[],exploded:false})}
+function explode(f){for(let i=0;i<60;i++){f.p.push({x:f.tx,y:f.ty,dx:(Math.random()-.5)*6,dy:(Math.random()-.5)*6,life:80})}}
+function animate(){
+  starCtx.clearRect(0,0,innerWidth,innerHeight);
+  stars.forEach(s=>{s.a+=Math.random()*.05-.02;s.a=Math.max(.2,Math.min(1,s.a));starCtx.globalAlpha=s.a;starCtx.fillStyle="#fff";starCtx.beginPath();starCtx.arc(s.x,s.y,s.r,0,Math.PI*2);starCtx.fill()})
+  fxCtx.clearRect(0,0,innerWidth,innerHeight);
+  fireworks.forEach((f,fi)=>{
+    if(!f.exploded){fxCtx.fillStyle="#6fdcff";fxCtx.beginPath();fxCtx.arc(f.x,f.y,2,0,Math.PI*2);fxCtx.fill();f.y-=6;if(f.y<=f.ty){f.exploded=true;explode(f)}}else{f.p.forEach((p,pi)=>{fxCtx.globalAlpha=p.life/80;fxCtx.fillStyle="#ffd700";fxCtx.beginPath();fxCtx.arc(p.x,p.y,2,0,Math.PI*2);fxCtx.fill();p.x+=p.dx;p.y+=p.dy;p.life--;if(p.life<=0)f.p.splice(pi,1)});if(f.p.length===0)fireworks.splice(fi,1)}})
+  requestAnimationFrame(animate)
+}
+animate();
+setInterval(()=>{if(Math.random()<.5)launchFirework()},1800)
+
+// Floating socials
+const socials=document.querySelectorAll(".socials a");
+socials.forEach(a=>{
+  a.style.left=Math.random()*window.innerWidth*0.8+"px";
+  a.style.top=Math.random()*150+"px";
+  let dx=(Math.random()-0.5)*0.4;
+  let dy=(Math.random()-0.5)*0.4;
+  function floatIcon(){
+    let left=parseFloat(a.style.left);
+    let top=parseFloat(a.style.top);
+    if(left+dx<0 || left+dx>window.innerWidth-50) dx=-dx;
+    if(top+dy<0 || top+dy>200) dy=-dy;
+    a.style.left=(left+dx)+"px";
+    a.style.top=(top+dy)+"px";
+    requestAnimationFrame(floatIcon);
+  }
+  floatIcon();
+});
+
+// Split "Hello, I’m Ferdinand" into letters
+const introText="Hello, I’m Ferdinand";
+const introEl=document.getElementById("intro");
+introText.split("").forEach((c)=>{
+  const span=document.createElement("span");
+  span.textContent=c;
+  span.className="letter";
+  introEl.appendChild(span);
+});
+
+// Animate letters flipping after 4s
+setTimeout(()=>{
+  const letters=document.querySelectorAll("#intro .letter");
+  letters.forEach((l,i)=>{
+    setTimeout(()=>{l.style.animation="flip 0.9s forwards"}, i*120);
+  });
+}, 4000);
+
+// Resume shake after flip
+setTimeout(()=>{
+  const letters=document.querySelectorAll("#intro .letter");
+  letters.forEach((l)=>{
+    l.style.animation="shake 0.12s infinite alternate";
+  });
+}, 6000);
+
+// Fireflies
+const firefliesCount = 6;
+const fireflies = [];
+for (let i = 0; i < firefliesCount; i++) {
+  const f = document.createElement("div");
+  f.className = "firefly";
+  document.body.appendChild(f);
+  f.style.left = Math.random() * window.innerWidth + "px";
+  f.style.top = Math.random() * window.innerHeight + "px";
+  fireflies.push({
+    el: f,
+    x: parseFloat(f.style.left),
+    y: parseFloat(f.style.top),
+    dx: (Math.random() - 0.5) * 1.2,
+    dy: (Math.random() - 0.5) * 1.2
+  });
+}
+
+function animateFireflies() {
+  fireflies.forEach(f => {
+    f.x += f.dx;
+    f.y += f.dy;
+    if(f.x < 0 || f.x > window.innerWidth-8) f.dx = -f.dx;
+    if(f.y < 0 || f.y > window.innerHeight-8) f.dy = -f.dy;
+    f.el.style.left = f.x + "px";
+    f.el.style.top = f.y + "px";
+  });
+  requestAnimationFrame(animateFireflies);
+}
+animateFireflies();
+</script>
+
+</body>
+</html>
